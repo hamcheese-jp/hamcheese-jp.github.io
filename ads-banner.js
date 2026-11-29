@@ -8,6 +8,7 @@
  * - 下の SLOT（AdSense の「広告ユニット」の番号）が空のあいだは、
  *   「ハムチーズのゲームセンター」への自前のバナーを出す（ゲームセンター自身のページには出さない）
  * - SLOT に番号を入れると、AdSense の広告に切り替わる（画面に見えたときに読み込む）
+ *   広告が来なかったとき（審査前など）は、ゲームの画面ではゲームセンターへのバナーに差しかえる
  * - 遊んでいる最中の画面には置かないこと（タイトル・メニュー・ステージ選択など）
  * - URL に ?noads をつけると何も出さない（自分で確認するとき用）
  */
@@ -81,6 +82,36 @@
     el.appendChild(ins);
     loadLib();
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    watchAd(el, ins);
+  }
+
+  // 広告が来なかったとき（審査前・広告がない・広告をブロックしている など）は、
+  // ゲームの画面ではゲームセンターへのバナーに差しかえる。ゲームセンター自身のページでは枠ごとかくす
+  function fallback(el) {
+    if (el.getAttribute('data-hc-fallback')) return;
+    el.setAttribute('data-hc-fallback', '1');
+    el.innerHTML = '';
+    if (isCenter) {
+      el.style.display = 'none';
+      var box = el.closest ? el.closest('.adbox') : null;
+      if (box) box.style.display = 'none';
+      return;
+    }
+    promoBanner(el);
+  }
+  function watchAd(el, ins) {
+    function check() {
+      var st = ins.getAttribute('data-ad-status');
+      if (st === 'filled') return true;
+      if (st === 'unfilled') { fallback(el); return true; }
+      return false;
+    }
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(function () { if (check()) mo.disconnect(); });
+      mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    }
+    // 5秒たっても広告が入らなければ、来なかったとみなす
+    setTimeout(function () { if (!check() && !ins.querySelector('iframe')) fallback(el); }, 5000);
   }
 
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
