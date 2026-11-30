@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガチ見つめ合いのしくみ — ブラウザで目の動きを見る方法と、じいちゃん・ばあちゃんの作り方｜ハムチーズのゲームセンター</title>
+<meta name="description" content="カメラで目の動きを見はるにらめっこゲーム「ガチ見つめ合い」。ブラウザだけで黒目の位置を調べるしくみと、3DCG のじいちゃん・ばあちゃんの作り方を紹介します。">
+<meta property="og:title" content="ガチ見つめ合いのしくみ — ブラウザで目の動きを見る方法と、じいちゃん・ばあちゃんの作り方">
+<meta property="og:description" content="カメラで目の動きを見はるにらめっこゲーム「ガチ見つめ合い」。ブラウザだけで黒目の位置を調べるしくみと、3DCG のじいちゃん・ばあちゃんの作り方を紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hamcheese-jp.github.io/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#3b2f2a;--sub:#8a766b;--line:#f0dcc6;--accent:#ff8a5c;--accent2:#2f8fd8;--shadow:0 4px 14px rgba(150,100,60,.12)}
+@media (prefers-color-scheme: dark){:root{--bg:#1f1a17;--card:#2e2622;--ink:#f4e9df;--sub:#b9a597;--line:#44372f;--accent2:#6cc0ff;--shadow:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.95}
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+h1{font-size:24px;line-height:1.5;margin:4px 0 6px}
+h2{font-size:18px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--accent)}
+p,li{font-size:15.5px}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:4px}
+a{color:var(--accent2)}
+.meta{color:var(--sub);font-size:13px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:14px;font-weight:700;text-decoration:none}
+.box{background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.cta{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/articles/">← 読みもの一覧</a>
+<article class="card">
+<h1>ガチ見つめ合いのしくみ — ブラウザで目の動きを見る方法と、じいちゃん・ばあちゃんの作り方</h1>
+<p class="meta">2026年11月30日　｜　文：ハムチーズ</p>
+<p>「じいちゃん・ばあちゃんとガチ見つめ合い」は、カメラで目の動きを見はり、目をそらしたら即負けになる「にらめっこ」ゲームです。この記事では、ブラウザだけで目の動きを調べるしくみと、リアルなじいちゃん・ばあちゃんの顔をどうやって作ったのかを紹介します。</p>
+
+<h2>ブラウザの中で「目」を見つける</h2>
+<p>目の動きを調べるのに使っているのは、Google が公開している「MediaPipe」の<strong>Face Landmarker</strong>というしくみです。カメラに映った顔から、輪郭・まゆ・目・鼻・口などの位置を、たくさんの点（ランドマーク）として見つけてくれます。その中には、黒目（虹彩）のまわりの点もふくまれています。</p>
+<p>このゲームでは、黒目の点が<strong>目のふちの中でどこにあるか</strong>を、毎フレームくらべています。じっと前を見ているあいだは、黒目の位置はほとんど変わりません。ところが、画面のはしに出てきた通知に目をやると、黒目が目のふちの中で横や上にずれます。このずれが決めた大きさをこえたら「目が動いた！」と判定します。</p>
+
+<h2>「感度」があるわけ</h2>
+<p>カメラの映り方は、部屋の明るさやカメラの性能で大きく変わります。暗い部屋では点の位置がふらつきやすく、じっとしているつもりでも「動いた」と判定されてしまうことがあります。そこで、判定のきびしさを「ゆるめ・ふつう・ガチ」の3段階から選べるようにしました。画面の「視線ブレゲージ」は、今どれくらい目が動いているかを表しています。</p>
+<p>はじめに「右下の枠の2つの四角に両目を合わせる」のも、顔がカメラにちゃんと映っていることを確かめるためです。</p>
+
+<h2>映像は外に送らない</h2>
+<p>目の位置を調べる計算は、すべて<strong>お使いの端末の中</strong>で行っています。カメラの映像をサーバーに送ったり、録画したりはしていません。顔を映すゲームなので、ここは大切にしています。カメラを使いたくない人のために、指やマウスで画面をおさえ続けて遊ぶ「カメラなしモード」も用意しています。</p>
+
+<h2>じいちゃん・ばあちゃんの顔ができるまで</h2>
+<p>見つめ合う相手の源じい・トメばあは、写真ではなく<strong>3DCG</strong>で作っています。もとにしたのは、Microsoft が MIT ライセンスで公開している「Rocketbox Avatar Library」の3Dモデルです。そこに、白髪・しわ・シミを加え、服の色を変えて、おじいちゃん・おばあちゃんらしい顔に仕上げ、3Dソフトの Blender（Cycles という、光の当たり方をていねいに計算する描き方）で描きました。</p>
+<p>ゲームの中の顔は、動画ではなく、正面・まばたき・半目・上下左右を見る…といった<strong>何まいもの絵</strong>を切りかえて動かしています。見つめ合っている最中に、じいちゃんがふっとまばたきをしたり、目をそらしてみせたりするのは、この絵の切りかえです。</p>
+
+<h2>誘惑のしかけ</h2>
+<p>このゲームの楽しさは、あの手この手でプレイヤーの目をそらそうとする「誘惑」です。スマホの通知そっくりの巨大な通知、入れ歯、くしゃみ、写真、LINE の連打…。ステージが進むと新しい誘惑が「解禁」され、目標の時間ものびていきます。効果音も、録音した音ではなく、ブラウザの中で作っています。</p>
+
+<h2>おわりに</h2>
+<p>カメラと顔認識というと難しそうですが、今はブラウザだけで、ここまでのことができます。家族や友だちと順番に挑戦して、だれがいちばん長く見つめ合えるか、ぜひ勝負してみてください。</p>
+<p><a class="cta" href="/mitsumeai/">👀 ガチ見つめ合いで遊ぶ</a>　<a href="/mitsumeai/guide.html">遊び方ガイド ›</a></p>
+</article>
+<footer><a href="/">ハムチーズのゲームセンター</a>　｜　<a href="/articles/">読みもの</a>　｜　<a href="/about.html">運営者・お問い合わせ</a>　｜　<a href="/privacy.html">プライバシーポリシー</a><br>© ハムチーズのゲームセンター</footer>
+</main>
+</body>
+</html>

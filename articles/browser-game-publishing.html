@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブラウザゲームを個人で公開するしくみ — このゲームセンターの裏側｜ハムチーズのゲームセンター</title>
+<meta name="description" content="アプリストアを通さず、ブラウザで遊べるゲームを個人でどうやって公開しているのか。GitHub Pages・PWA・Google Apps Script を使ったこのサイトのしくみを紹介します。">
+<meta property="og:title" content="ブラウザゲームを個人で公開するしくみ — このゲームセンターの裏側">
+<meta property="og:description" content="アプリストアを通さず、ブラウザで遊べるゲームを個人でどうやって公開しているのか。GitHub Pages・PWA・Google Apps Script を使ったこのサイトのしくみを紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hamcheese-jp.github.io/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#3b2f2a;--sub:#8a766b;--line:#f0dcc6;--accent:#ff8a5c;--accent2:#2f8fd8;--shadow:0 4px 14px rgba(150,100,60,.12)}
+@media (prefers-color-scheme: dark){:root{--bg:#1f1a17;--card:#2e2622;--ink:#f4e9df;--sub:#b9a597;--line:#44372f;--accent2:#6cc0ff;--shadow:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.95}
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+h1{font-size:24px;line-height:1.5;margin:4px 0 6px}
+h2{font-size:18px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--accent)}
+p,li{font-size:15.5px}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:4px}
+a{color:var(--accent2)}
+.meta{color:var(--sub);font-size:13px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:14px;font-weight:700;text-decoration:none}
+.box{background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.cta{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/articles/">← 読みもの一覧</a>
+<article class="card">
+<h1>ブラウザゲームを個人で公開するしくみ — このゲームセンターの裏側</h1>
+<p class="meta">2026年11月30日　｜　文：ハムチーズ</p>
+<p>ハムチーズのゲームセンターのゲームは、どれも<strong>ブラウザで開くだけ</strong>で遊べます。アプリストアを通さず、個人がどうやってゲームを公開しているのか。このサイトの裏側のしくみを紹介します。</p>
+
+<h2>ゲームは「ウェブページ」</h2>
+<p>ここにあるゲームは、すべて HTML・CSS・JavaScript で作ったウェブページです。ブラウザには、絵を描く（Canvas）、3Dを表示する（WebGL）、音を鳴らす（Web Audio）、カメラを使うといった機能が入っているので、ウェブページでもゲームが作れます。</p>
+<ul>
+<li>「蒼星のセイガ」や「ブリックパズル3D」は、3Dの表示に three.js というライブラリを使っています。</li>
+<li>「ガチ見つめ合い」は、顔の目の位置を見つけるのに MediaPipe を使っています。</li>
+<li>「おてんきプランター」や「ガチ見つめ合い」の効果音などは、録音した音ではなく、ブラウザの中で作っている部分もあります。</li>
+</ul>
+
+<h2>公開は GitHub Pages</h2>
+<p>できあがったファイルは、GitHub というサービスの「GitHub Pages」で公開しています。ファイルを置くだけで、<code>https://hamcheese-jp.github.io/</code> のような住所でだれでも見られるようになるしくみです。ゲームごとに置き場所（リポジトリ）を分けていて、たとえば「もじろぼ！」は <code>/mojirobo/</code>、「命の砂時計」は <code>/inochi-sunadokei/</code> で公開しています。</p>
+
+<h2>ホーム画面に置ける「アプリ」にする</h2>
+<p>いくつかのゲームは、ホーム画面に追加すると、アプリのように全画面で開けます。これは「PWA（プログレッシブ・ウェブ・アプリ）」というしくみで、アイコンや名前を書いた設定ファイル（manifest）と、ファイルを端末に取っておく小さなプログラム（サービスワーカー）を用意することで実現しています。電波が悪いところでも、取っておいたファイルで開けるようになります。</p>
+
+<h2>ランキングや保存は Google Apps Script</h2>
+<p>ゲームのファイルだけでは、みんなの記録を集めることはできません。そこで、ランキング・クラウドへの保存・天気の取得など、サーバーが必要なところには、Google の「Google Apps Script（GAS）」と Google スプレッドシートを使っています。</p>
+<ul>
+<li>「もじろぼ！」のランキング</li>
+<li>「おてんきプランター」の天気の取得と、サーバーの時計</li>
+<li>「命の砂時計」の記録と引き継ぎコード</li>
+<li>このゲームセンターの一覧や「みんなのゲーム」の申請の受けつけ</li>
+</ul>
+<p>反対に、「ベンキョウクエスト」のように、子どもが使うゲームでは、記録をサーバーに送らず端末の中だけに保存するようにしています。</p>
+
+<h2>みんなのゲームを載せるしくみ</h2>
+<p>このゲームセンターには、ほかの作者さんのゲームを紹介する「みんなのゲーム」があります。ページの「🎮 あなたのゲームを載せませんか？」から申請してもらい、管理者が中身を確かめてから掲載しています。いたずらを防ぐため、申請の回数の制限、作者本人であることの確認、短縮URLや外部画像の制限など、いくつもの決まりを設けています。</p>
+
+<h2>おわりに</h2>
+<p>アプリストアに出さなくても、ブラウザとインターネットがあれば、作ったゲームをだれかに遊んでもらえます。これからも、ここで新しいゲームを公開していきます。</p>
+<p><a class="cta" href="/">🕹️ ゲームセンターのトップへ</a></p>
+</article>
+<footer><a href="/">ハムチーズのゲームセンター</a>　｜　<a href="/articles/">読みもの</a>　｜　<a href="/about.html">運営者・お問い合わせ</a>　｜　<a href="/privacy.html">プライバシーポリシー</a><br>© ハムチーズのゲームセンター</footer>
+</main>
+</body>
+</html>

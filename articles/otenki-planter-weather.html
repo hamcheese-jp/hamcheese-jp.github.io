@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おてんきプランターのしくみ — 本物の天気で植物が育つまで｜ハムチーズのゲームセンター</title>
+<meta name="description" content="本物の天気と時間で植物を育てるゲーム「おてんきプランター」が、どうやって天気のデータを取り、閉じているあいだも植物を育てているのか、そのしくみを紹介します。">
+<meta property="og:title" content="おてんきプランターのしくみ — 本物の天気で植物が育つまで">
+<meta property="og:description" content="本物の天気と時間で植物を育てるゲーム「おてんきプランター」が、どうやって天気のデータを取り、閉じているあいだも植物を育てているのか、そのしくみを紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hamcheese-jp.github.io/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#3b2f2a;--sub:#8a766b;--line:#f0dcc6;--accent:#ff8a5c;--accent2:#2f8fd8;--shadow:0 4px 14px rgba(150,100,60,.12)}
+@media (prefers-color-scheme: dark){:root{--bg:#1f1a17;--card:#2e2622;--ink:#f4e9df;--sub:#b9a597;--line:#44372f;--accent2:#6cc0ff;--shadow:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.95}
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+h1{font-size:24px;line-height:1.5;margin:4px 0 6px}
+h2{font-size:18px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--accent)}
+p,li{font-size:15.5px}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:4px}
+a{color:var(--accent2)}
+.meta{color:var(--sub);font-size:13px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:14px;font-weight:700;text-decoration:none}
+.box{background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.cta{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/articles/">← 読みもの一覧</a>
+<article class="card">
+<h1>おてんきプランターのしくみ — 本物の天気で植物が育つまで</h1>
+<p class="meta">2026年11月30日　｜　文：ハムチーズ</p>
+<p>「おてんきプランター」は、プレイヤーが選んだ地域の<strong>本物の天気</strong>と<strong>本当の時間</strong>で、ベランダの植物を育てるゲームです。晴れた日は土が乾き、雨が降れば水がたまる。この記事では、ゲームの中の植物が、どうやって本物の空とつながっているのか、そのしくみを紹介します。</p>
+
+<h2>天気はどこから来ているの？</h2>
+<p>天気のデータは、だれでも使える天気のサービス「Open-Meteo」から取っています。ゲームのサーバーが、選ばれた地域（47都道府県）の「過去16日と2日先」までの<strong>1時間ごとの気温・雨の量・日ざし・天気</strong>をまとめて取りに行きます。</p>
+<p>取ってきたデータは、サーバーに30分のあいだ取っておきます。同じ地域で遊んでいる人は同じデータを使うので、天気のサービスに何度も問い合わせずにすみます。もし記録がない時間があっても、最後にわかっている気温から、その時間の天気をおしはかります。</p>
+
+<h2>時計は「サーバーの時計」</h2>
+<p>植物ゲームでよくある「ずる」が、スマホの時計を進めて一気に育てる方法です。おてんきプランターでは、時間を端末の時計ではなく<strong>サーバーの時計</strong>で数えています。そのため、端末の時計を変えても、植物の育ち方は変わりません。本物の植物と同じように、時間をかけてゆっくり育てるしかないのです。</p>
+
+<h2>閉じているあいだも育つしくみ</h2>
+<p>ゲームを閉じていても、ベランダの時間は進みます。でも、閉じているあいだにずっと計算しているわけではありません。</p>
+<p>植物は「最後に計算した時間」を覚えています。ゲームを開いたとき（と、開いているあいだは30秒ごと）に、その時間から今までを<strong>1時間ずつ順番に</strong>計算しなおします。3日ぶりに開いたなら、72時間ぶんを、その時間ごとの本物の天気を使って一気に計算するのです。だから、「昨日の夜に大雨が降ったから、土がしめっている」ということが、ちゃんと起きます。</p>
+
+<h2>1時間のあいだに起きること</h2>
+<p>1時間ぶんの計算では、次のようなことを調べています。</p>
+<ul>
+<li><strong>水</strong>：気温が高いほど、日ざしが強いほど、植物が大きいほど、雑草が多いほど、土の水は減ります。雨が降れば増えます。</li>
+<li><strong>困りごと</strong>：土が乾きすぎていないか、水が多すぎて根がくさっていないか、寒すぎ・暑すぎないか、雑草がのびすぎていないか、栄養が足りているか。困りごとがあると、植物の「元気」が減ります。元気が0になると枯れてしまいます。</li>
+<li><strong>育ち</strong>：気温・光・水・栄養・雑草・伸びすぎ・元気を<strong>かけ算</strong>して、どれだけ育つかを決めます。かけ算なので、どれか一つでも0に近いと、ほかがよくても育ちません。「水だけたっぷりあげればいい」とはいかないのが、本物のガーデニングに近いところです。</li>
+</ul>
+
+<h2>同じ種でも、一つずつちがう</h2>
+<p>植物には、一つずつ「種の番号」がついています。この番号から、背の高さ・かたむき・色・花びらの形・実の数などの<strong>個性</strong>が決まります。同じひまわりでも、育ててみると見た目が少しずつちがうのはこのためです。植えたときには、まれに「色ちがい」「ジャンボ」「黄金」のめずらしい個体が当たることもあります。</p>
+
+<h2>売るときの値段の決まり方</h2>
+<p>育てた植物を売るときの値段は、基本の値段に、いろいろな点数をかけ算して決まります。</p>
+<ul>
+<li>育て方の点数（元気・水・雑草・栄養の平均）</li>
+<li>剪定のうまさ、大きさ、めずらしさ</li>
+<li>使った土と鉢のよさ</li>
+<li>とりどき（収穫できるようになってから48時間を過ぎると、1日に1割ずつ下がる）</li>
+</ul>
+<p>最後に S・A・B・C の評価がつきます。夜にだけ花が咲く「月下美人」は、満開の夜に売ると特別な値段になります。</p>
+
+<h2>おわりに</h2>
+<p>天気予報を見て「明日は雨だから水はひかえめにしよう」と考える。そんな、ふだんの生活とゲームがつながる体験が、このゲームのいちばんの楽しさです。あなたの街の空の下で、ぜひ植物を育ててみてください。</p>
+<p><a class="cta" href="/otenki-planter/">🌱 おてんきプランターで遊ぶ</a>　<a href="/otenki-planter/guide.html">遊び方ガイド ›</a></p>
+</article>
+<footer><a href="/">ハムチーズのゲームセンター</a>　｜　<a href="/articles/">読みもの</a>　｜　<a href="/about.html">運営者・お問い合わせ</a>　｜　<a href="/privacy.html">プライバシーポリシー</a><br>© ハムチーズのゲームセンター</footer>
+</main>
+</body>
+</html>
