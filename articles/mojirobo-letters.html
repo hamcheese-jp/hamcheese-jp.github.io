@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>もじろぼ！のしくみ — 文字からロボットが生まれるまで｜ハムチーズのゲームセンター</title>
+<meta name="description" content="好きな文字6つでロボが生まれる「もじろぼ！」。同じ文字なら同じロボになるハッシュのしくみ、文字の形で変わるステータス、属性とシナジーを紹介します。">
+<meta property="og:title" content="もじろぼ！のしくみ — 文字からロボットが生まれるまで">
+<meta property="og:description" content="好きな文字6つでロボが生まれる「もじろぼ！」。同じ文字なら同じロボになるハッシュのしくみ、文字の形で変わるステータス、属性とシナジーを紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hamcheese-jp.github.io/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#3b2f2a;--sub:#8a766b;--line:#f0dcc6;--accent:#ff8a5c;--accent2:#2f8fd8;--shadow:0 4px 14px rgba(150,100,60,.12)}
+@media (prefers-color-scheme: dark){:root{--bg:#1f1a17;--card:#2e2622;--ink:#f4e9df;--sub:#b9a597;--line:#44372f;--accent2:#6cc0ff;--shadow:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.95}
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+h1{font-size:24px;line-height:1.5;margin:4px 0 6px}
+h2{font-size:18px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--accent)}
+p,li{font-size:15.5px}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:4px}
+a{color:var(--accent2)}
+.meta{color:var(--sub);font-size:13px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:14px;font-weight:700;text-decoration:none}
+.box{background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.cta{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/articles/">← 読みもの一覧</a>
+<article class="card">
+<h1>もじろぼ！のしくみ — 文字からロボットが生まれるまで</h1>
+<p class="meta">2026年11月30日　｜　文：ハムチーズ</p>
+<p>「もじろぼ！」は、好きな文字を6つ入れると、その文字からロボットが生まれるオートバトルゲームです。同じ文字を入れれば、いつ・だれが入れても、同じロボになります。この記事では、文字からロボを作るしくみを紹介します。</p>
+
+<h2>文字を「数」に変える</h2>
+<p>ロボを決めるもとになっているのは、<strong>ハッシュ</strong>と呼ばれる計算です。文字には、コンピューターの中でそれぞれ番号がついています。その番号を決まった手順でまぜ合わせると、0〜1のあいだの、でたらめに見える数が出てきます。</p>
+<p>ポイントは、「でたらめに見えるのに、同じ文字からは必ず同じ数が出る」ことです。サイコロのように毎回ちがう数が出るのではなく、文字ごとに決まった数が出ます。だから同じ文字なら同じロボになり、友だちと「この文字、強いよ」と教え合うことができます。</p>
+<p>HP・攻撃・防御・素早さなどのステータスは、「文字＋ステータスの名前＋何番目の文字か」をまぜた数から決めています。同じ「炎」でも、頭に入れたときと足に入れたときで、ロボへの効き方が変わります。</p>
+
+<h2>6つの文字と6つの部品</h2>
+<p>入れた6つの文字は、順番に<strong>頭・体・右腕・左腕・右足・左足</strong>になります。部品の大きさや傾きも文字ごとに少しずつ変わるので、見た目も一体ずつちがいます。ロボの「型」（ヒト型・重装型・飛行型・獣型・細身型・巨腕型・多重装甲型の7つ）は、6文字ぜんぶをつなげた言葉から決まります。名前は、はじめの2文字と、「カイザー」「ゼノン」「マグナ」などの言葉を組み合わせて作ります。</p>
+
+<h2>文字の「形」も強さになる</h2>
+<p>もじろぼ！では、文字の<strong>見た目の形</strong>も調べています。画面の裏で文字を実際に描いてみて、どれくらいインクを使うか（画数の多さ・太さ）や、縦長か横長かを測っているのです。</p>
+<ul>
+<li><strong>体</strong>：画数が多く、インクをたくさん使う字ほど防御が上がります。</li>
+<li><strong>腕</strong>：太い字ほど攻撃が上がります。</li>
+<li><strong>足</strong>：縦長の字ほど素早くなります。</li>
+<li><strong>頭</strong>：つまった字ほど、会心の一撃が出やすくなります。</li>
+<li><strong>重さ</strong>：6文字ぜんぶのインクの量が重さ（トン）になり、重いほど遅く、よけにくくなります。</li>
+</ul>
+<p>「体」に「鬱」のような画数の多い字を入れると、がっしりしたロボになる…というように、漢字の形を考えて組み立てるのも楽しみ方の一つです。</p>
+
+<h2>文字の意味で決まる属性</h2>
+<p>文字には、炎・水・雷・風・光・闇の6つの属性があります。「炎・火・熱・赤・夏」なら炎、「水・氷・海・雪・冬」なら水というように、意味から属性が決まる文字の一覧を用意しています。一覧にない文字は、ハッシュで属性が決まります。</p>
+<p>同じ属性の文字を3つ以上そろえると「シナジー」が起きて、HP・攻撃・防御・素早さがまとめて上がります（3つで+10%、4つで+20%、5つで+30%、6つで+50%）。属性には相性もあり、炎は風に、風は雷に、雷は水に、水は炎に強く、光と闇はおたがいに強い関係です。</p>
+
+<h2>技と必殺技</h2>
+<p>一つひとつの文字には技がつきます。攻撃の技のほか、反撃しやすくなる・よけやすくなる・会心の一撃が強くなるといった「いつも効く技」もあります。必殺技は、6文字のうち一つが選ばれて、その文字の属性の超ビーム（たとえば炎なら「インフェルノ・バスター」）になります。</p>
+
+<h2>ランクと戦闘力</h2>
+<p>ステータスから「戦闘力」を計算し、D・C・B・A・S・SS のランクをつけています。SS ランクのロボを作れる文字の組み合わせを探すのは、なかなか大変です。</p>
+
+<h2>おわりに</h2>
+<p>自分の名前、好きな食べ物、推しの名前…。どんな言葉も、もじろぼ！ではロボになります。思いがけない文字が強かったりするので、いろいろ試して、ランキングの上位をめざしてみてください。</p>
+<p><a class="cta" href="/mojirobo/">🤖 もじろぼ！で遊ぶ</a>　<a href="/mojirobo/#guide">遊び方 ›</a></p>
+</article>
+<footer><a href="/">ハムチーズのゲームセンター</a>　｜　<a href="/articles/">読みもの</a>　｜　<a href="/about.html">運営者・お問い合わせ</a>　｜　<a href="/privacy.html">プライバシーポリシー</a><br>© ハムチーズのゲームセンター</footer>
+</main>
+</body>
+</html>

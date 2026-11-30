@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蒼星のセイガのオンライン対戦のしくみ — サーバーなしで4対4｜ハムチーズのゲームセンター</title>
+<meta name="description" content="ブラウザで遊べる一騎当千アクション「蒼星のセイガ」の協力プレイと4対4対戦は、端末どうしを直接つなぐ WebRTC で動いています。そのしくみを紹介します。">
+<meta property="og:title" content="蒼星のセイガのオンライン対戦のしくみ — サーバーなしで4対4">
+<meta property="og:description" content="ブラウザで遊べる一騎当千アクション「蒼星のセイガ」の協力プレイと4対4対戦は、端末どうしを直接つなぐ WebRTC で動いています。そのしくみを紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hamcheese-jp.github.io/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#3b2f2a;--sub:#8a766b;--line:#f0dcc6;--accent:#ff8a5c;--accent2:#2f8fd8;--shadow:0 4px 14px rgba(150,100,60,.12)}
+@media (prefers-color-scheme: dark){:root{--bg:#1f1a17;--card:#2e2622;--ink:#f4e9df;--sub:#b9a597;--line:#44372f;--accent2:#6cc0ff;--shadow:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.95}
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+h1{font-size:24px;line-height:1.5;margin:4px 0 6px}
+h2{font-size:18px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--accent)}
+p,li{font-size:15.5px}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:4px}
+a{color:var(--accent2)}
+.meta{color:var(--sub);font-size:13px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:14px;font-weight:700;text-decoration:none}
+.box{background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.cta{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/articles/">← 読みもの一覧</a>
+<article class="card">
+<h1>蒼星のセイガのオンライン対戦のしくみ — サーバーなしで4対4</h1>
+<p class="meta">2026年11月30日　｜　文：ハムチーズ</p>
+<p>「蒼星のセイガ」は、ブラウザで遊べる一騎当千のアクションゲームです。最大4人の協力プレイと、4対4のオンライン対戦ができますが、遊ぶ人から通信のお金をもらったり、高いサーバーを借りたりはしていません。この記事では、ブラウザどうしを直接つないで遊ぶしくみを紹介します。</p>
+
+<h2>ふつうのオンラインゲームとのちがい</h2>
+<p>多くのオンラインゲームでは、みんなの端末が<strong>ゲーム会社のサーバー</strong>につながり、サーバーが「だれがどこにいて、何をしたか」をまとめて配っています。たくさんの人が遊ぶほどサーバーの費用がかかるので、個人で作るゲームには大きな負担です。</p>
+<p>蒼星のセイガでは、<strong>端末どうしを直接つなぐ</strong>しくみを使っています。ブラウザに入っている「WebRTC」という機能で、ビデオ通話などにも使われている技術です。データは端末から端末へ直接届くので、間にゲームのサーバーを置く必要がありません。</p>
+
+<h2>最初の「出会い」だけ手伝ってもらう</h2>
+<p>ただし、直接つなぐ前に「相手がインターネットのどこにいるか」を知る必要があります。この出会いの手伝いには、無料で公開されている「PeerJS」のしくみと、Google や Cloudflare が公開している「STUN」サーバーを使っています。STUN サーバーは、自分の端末がインターネットからどう見えているかを教えてくれるだけで、ゲームのデータは通りません。</p>
+
+<h2>6文字の部屋番号</h2>
+<p>友だちと遊ぶときは、だれか一人が部屋を作ります。すると<strong>6文字の部屋番号</strong>が出るので、ほかの人はその番号を入れて部屋に入ります。部屋を作った人の端末が、その部屋の「親」になり、ほかの人の端末とつながります。</p>
+<ul>
+<li>部屋を作ると招待URLも出るので、LINE や X でそのまま送れます。URL を開いた人は、タイトルのあとでその部屋に直行します。</li>
+<li>人数がいっぱいのときや、部屋がしめ切られているときは、「満員」と知らせて入れないようにしています。</li>
+<li>知らない人と遊ぶときは「ランダム対戦」。人数が足りないところには CPU が入ります。</li>
+</ul>
+
+<h2>4対4の対戦のルール</h2>
+<p>対戦は5分間。倒した相手や取った拠点に応じて「撃破ポイント」が入り、合計の多いチームの勝ちです（星牙使い10・隊長3・兵1・拠点5・本拠20）。相手のプレイヤーをねらうか、兵をたくさん倒すか、拠点を取りに行くか。チームで作戦を立てるのが勝つコツです。</p>
+
+<h2>町で会えるしくみ</h2>
+<p>拠点の町では、同じ時間に町にいるほかのプレイヤーが歩いているのが見え、頭の上に名前が出ます。こちらも端末どうしの直接通信で、1つの町に12人まで集まれます。手を振る・おじぎ・拍手・踊るなど10種類のアクションで、言葉がなくてもあいさつができます。</p>
+
+<h2>軽さへのこだわり</h2>
+<p>スマホのブラウザで大軍を動かすため、雑兵はまとめて一度に描く方法（インスタンス描画）を使い、画質も端末の性能に合わせて自動で調整しています。BGM や効果音の一部もブラウザの中で作っています。</p>
+
+<h2>おわりに</h2>
+<p>サーバー代がかからないので、オンラインの協力・対戦も無料で遊べます。友だちに招待URLを送って、一緒に戦場へ出てみてください。</p>
+<p><a class="cta" href="/seiga/">⚔️ 蒼星のセイガで遊ぶ</a>　<a href="/seiga/guide.html">遊び方ガイド ›</a></p>
+</article>
+<footer><a href="/">ハムチーズのゲームセンター</a>　｜　<a href="/articles/">読みもの</a>　｜　<a href="/about.html">運営者・お問い合わせ</a>　｜　<a href="/privacy.html">プライバシーポリシー</a><br>© ハムチーズのゲームセンター</footer>
+</main>
+</body>
+</html>
