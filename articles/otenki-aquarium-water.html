@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おてんきアクアリウムのしくみ — 水と命を1時間ずつ計算する｜ハムチーズのゲームセンター</title>
+<meta name="description" content="本物の気温と時間で熱帯魚を育てるゲーム「おてんきアクアリウム」が、水温・水のよごれ・酸素・病気・生と死・赤ちゃんをどうやって計算し、1匹ずつちがう魚をどうやって描いているのかを紹介します。">
+<meta property="og:title" content="おてんきアクアリウムのしくみ — 水と命を1時間ずつ計算する">
+<meta property="og:description" content="本物の気温と時間で熱帯魚を育てるゲーム「おてんきアクアリウム」が、水温・水のよごれ・酸素・病気・生と死・赤ちゃんをどうやって計算し、1匹ずつちがう魚をどうやって描いているのかを紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hamcheese-jp.github.io/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#3b2f2a;--sub:#8a766b;--line:#f0dcc6;--accent:#ff8a5c;--accent2:#2f8fd8;--shadow:0 4px 14px rgba(150,100,60,.12)}
+@media (prefers-color-scheme: dark){:root{--bg:#1f1a17;--card:#2e2622;--ink:#f4e9df;--sub:#b9a597;--line:#44372f;--accent2:#6cc0ff;--shadow:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.95}
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+h1{font-size:24px;line-height:1.5;margin:4px 0 6px}
+h2{font-size:18px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--accent)}
+p,li{font-size:15.5px}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:4px}
+a{color:var(--accent2)}
+.meta{color:var(--sub);font-size:13px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:14px;font-weight:700;text-decoration:none}
+.box{background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.cta{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/articles/">← 読みもの一覧</a>
+<article class="card">
+<h1>おてんきアクアリウムのしくみ — 水と命を1時間ずつ計算する</h1>
+<p class="meta">2026年12月1日　｜　文：ハムチーズ</p>
+<p>「おてんきアクアリウム」は、プレイヤーが選んだ地域の<strong>本物の気温</strong>と<strong>本当の時間</strong>で、熱帯魚を水槽で育てるゲームです。「おてんきプランター」と同じしくみで、ゲームを閉じているあいだも時間は進み、魚はおなかをすかせ、水はよごれていきます。この記事では、水槽の中で起きていることを、ゲームがどうやって計算しているのかを紹介します。</p>
+
+<h2>部屋の温度と水温</h2>
+<p>水槽は「プレイヤーの街の家の部屋」に置いてある、という設定です。部屋の温度は、天気のサービス「Open-Meteo」から取った<strong>その街の1日の平均気温と、今の気温</strong>、窓から入る日ざし、そして「朝と夜はエアコンをつける」といったふつうの家の暮らし方から決めています。</p>
+<p>水温は、10分ごとに熱の出入りを足し引きして求めます。</p>
+<ul>
+<li><strong>ヒーター</strong>：水温が設定より低いと、水槽の大きさに合ったワット数で温める（温めているあいだはヒーターのランプがつく）</li>
+<li><strong>まわりに逃げる熱</strong>：水と部屋の温度の差が大きいほど、ガラスから熱が逃げる</li>
+<li><strong>蒸発</strong>：水が蒸発するときに熱をうばう。ふたをすると減り、冷却ファンを使うと増える</li>
+<li><strong>ライト</strong>：つけているあいだ、少しだけ温まる</li>
+</ul>
+<p>このおかげで、真冬にヒーターが止まると数時間で水温が下がり、夏の暑い部屋では冷却ファンがないと30℃をこえる、ということが自然に起きます。</p>
+
+<h2>水のよごれ ― アンモニアからバクテリアまで</h2>
+<p>魚の呼吸やフン、食べ残し、底にたまったよごれ、そして死んでしまった魚からは「アンモニア」が出ます。アンモニアは魚にとって毒です。</p>
+<p>フィルターの中には、アンモニアを「亜硝酸」に変えるバクテリアと、亜硝酸をさらに毒の弱い「硝酸塩」に変えるバクテリアがすんでいます。ゲームでは、この2種類のバクテリアの量を1時間ごとに計算しています。バクテリアは、エサになる毒があるとふえ、フィルターの大きさで上限が決まり、水道水でフィルターを洗ったり、カルキ抜きをせずに水をかえたり、薬を入れたりすると減ってしまいます。</p>
+<p>立ち上げたばかりの水槽にはバクテリアがいないので、いきなり魚をたくさん入れると、5〜7日ほどで亜硝酸がたまって魚が死んでしまいます。本物の水槽でもよく起きる「立ち上げ直後の全滅」です。アンモニアの毒の強さは、本物と同じように <strong>pH と水温</strong>で変わります。</p>
+<p>水の様子は「試験紙」で測れます。数字は本物の試験紙と同じ表し方（アンモニア・亜硝酸・硝酸塩の mg/L と pH）です。</p>
+
+<h2>酸素・pH・コケ</h2>
+<ul>
+<li><strong>酸素</strong>：水に溶ける酸素の量は、水温が高いほど少なくなります。水面がゆれる（フィルターやエアーポンプ）と酸素が入り、魚・バクテリア・くさるものが使います。水草は昼は酸素を出し、夜は使います。足りなくなると、魚が水面で口をパクパクさせます。ベタは空気を直接すえるので平気です。</li>
+<li><strong>pH</strong>：水の「硬さ」がバクテリアの働きで少しずつ減り、pH が下がっていきます。水かえで元にもどります。</li>
+<li><strong>コケ</strong>：ライトの時間と水の中の栄養でふえます。水草が多いと栄養をとり合うので、生えにくくなります。ガラスのコケは、画面を指でこすると取れます。</li>
+</ul>
+
+<h2>生と死</h2>
+<p>魚は、毒・酸欠・水温・pH・飢え・病気・けんか・寿命などで、1時間ごとに少しずつ傷つき、元気が0になると死んでしまいます。死んだ原因は「この24時間でいちばん大きかった傷」で決めています。</p>
+<p>死んだ魚はすぐには消えません。はじめは底にしずみ、くさってガスがたまると腹を上にして浮き、白いカビが生えて、2〜3日で水に溶けます。そのあいだも水はよごれていくので、早くすくってあげないと、ほかの魚も弱ってしまいます。</p>
+
+<h2>赤ちゃんと遺伝子</h2>
+<p>魚は1匹ずつ「遺伝子」を持っています。体の高さ、ヒレの長さ、色、しまの太さ、模様の出方などです。グッピーとプラティは、おなかの中で卵をかえして赤ちゃんを産む魚で、生まれた子どもは親の遺伝子を半分ずつ受けつぎます。本物と同じように、グッピーのオスの尾びれの模様は、ほとんど父親から受けつがれます。</p>
+<p>水槽には「定員」もあります。魚1匹が使う水の量を「全長 × 種類ごとの係数」として、水槽の水の量とくらべます。魚は育つと場所をとるので、赤ちゃんがふえると、いつのまにか定員オーバーになります。</p>
+
+<h2>1匹ずつちがう魚の描き方</h2>
+<p>魚の絵は、写真ではなく<strong>1ピクセルずつ計算</strong>して描いています。体の断面を楕円と考えて、その点の面の向きを出し、上からの光、銀色のうろこが映す水面の明るさ、うろこ1枚ずつの小さなかたむき、黒い色素の点を計算します。模様は種類ごとの「なめらかなノイズ」で作るので、同じ品種でも1匹ずつちがいます。</p>
+<p>泳ぐときは、横向きの絵を縦の細い帯に切って、尾にいくほど大きくなる体のうねりに合わせて並べます。水底のゆれる光の網（コースティクス）は、波打つ水面で曲がった光を1本ずつ追って作っています。</p>
+
+<h2>おわりに</h2>
+<p>本物の熱帯魚を飼うのは、水づくりや温度の管理など、はじめての人には少しハードルがあります。このゲームでは、そのたいへんさも、うまくいったときのうれしさも、なるべくそのまま感じられるようにしました。ゲームを閉じているあいだも、水槽の中の時間は流れています。</p>
+<p><a class="cta" href="https://script.google.com/macros/s/AKfycbzqRSVuSOfmG7pRr7d32B32IoOmPUswg0BoSBhQS1Je4frdCUVnz38AqhuDSusbqH7T/exec">🐠 おてんきアクアリウムで遊ぶ</a>　<a href="/articles/otenki-planter-weather.html">おてんきプランターのしくみ ›</a></p>
+</article>
+<footer><a href="/">ハムチーズのゲームセンター</a>　｜　<a href="/articles/">読みもの</a>　｜　<a href="/about.html">運営者・お問い合わせ</a>　｜　<a href="/privacy.html">プライバシーポリシー</a><br>© ハムチーズのゲームセンター</footer>
+</main>
+</body>
+</html>
