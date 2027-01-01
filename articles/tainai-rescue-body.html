@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>体内RESCUEのしくみ — 本物そっくりの体の中を数式と医学資料で作る｜ハムチーズのゲームセンター</title>
+<meta name="description" content="小さくなって人の体の中へ入り、病気のもとを治す3Dゲーム「体内RESCUE」のしくみ。おてんきアクアリウムの「ちびダイバー」からの発展、19の治療と36件の医学資料、全身23か所の大きさと重力、WebGL2・Web Audio・画面酔い対策を紹介します。">
+<meta property="og:title" content="体内RESCUEのしくみ — 本物そっくりの体の中を数式と医学資料で作る">
+<meta property="og:description" content="小さくなって人の体の中へ入り、病気のもとを治す3Dゲーム「体内RESCUE」のしくみ。19の治療と36件の医学資料、全身23か所の大きさと重力、WebGL2・Web Audio・画面酔い対策を紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hamcheese-jp.github.io/tainai-rescue/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#3b2f2a;--sub:#8a766b;--line:#f0dcc6;--accent:#ff8a5c;--accent2:#2f8fd8;--shadow:0 4px 14px rgba(150,100,60,.12)}
+@media (prefers-color-scheme: dark){:root{--bg:#1f1a17;--card:#2e2622;--ink:#f4e9df;--sub:#b9a597;--line:#44372f;--accent2:#6cc0ff;--shadow:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.95}
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+h1{font-size:24px;line-height:1.5;margin:4px 0 6px}
+h2{font-size:18px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--accent)}
+p,li{font-size:15.5px}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:4px}
+a{color:var(--accent2)}
+.meta{color:var(--sub);font-size:13px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:14px;font-weight:700;text-decoration:none}
+.box{background:var(--bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.cta{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/articles/">← 読みもの一覧</a>
+<article class="card">
+<h1>体内RESCUEのしくみ — 本物そっくりの体の中を数式と医学資料で作る</h1>
+<p class="meta">2027年1月1日　｜　文：ハムチーズ</p>
+<p>「体内RESCUE」は、小さくなって本物そっくりの人の体の中へ入り、病気のもとを治して帰ってくる3Dゲームです。前作「おてんきアクアリウム」で水槽の中を泳ぐ「ちびダイバー」を作ったことがきっかけで、「次はもっと身近で壮大な未知の世界、人の体の中へ潜ってみよう」と作り始めました。この記事では、ゲームの中の体や治療をどうやって作っているのかを紹介します。</p>
+
+<h2>「ちびダイバー」から体の中へ — 大きさと全身23か所</h2>
+<p>おてんきアクアリウムで身長3cmだった「ちびダイバー」は、体内RESCUEでは <strong>身長2mm</strong> の小さな探検家になります（プログラムの中の主人公の名前も、じつは今も <code>diver</code> のままです）。</p>
+<p>人の体は、胃や食道のように広い場所もあれば、肺胞や毛細血管のようにミクロン単位のせまい場所もあります。体内RESCUEでは、耳・鼻・口から入ったあと、せまい入口をくぐるたびに主人公の大きさが自動でさらに小さくなります。肺胞や脳の血管では <strong>0.02mm</strong>、毛細血管では <strong>0.008mm</strong> クラスまで縮み、<strong>全身23か所</strong>がひとつにつながった空間を自由に旅できます。</p>
+
+<h2>本物の医学資料にもとづく19の治療</h2>
+<p>ゲームには、耳あかの栓やむし歯といった身近なものから救急・免疫療法まで、<strong>全19人の患者さんの治療任務</strong>が入っています。どれも思いつきではなく、PubMed・Cochrane・StatPearls・NCI・NEI など <strong>36件の医学資料</strong>をもとに作りました。</p>
+<ul>
+<li><strong>柿の「胃石」をコーラで溶かす</strong>：柿のしぶ（タンニン）が胃酸で固まった石にコーラをかけてやわらかくし、レーザーで砕く実在の治療法です。</li>
+<li><strong>がん細胞のブレーキを外す</strong>：がん細胞が出している「PD-L1」というブレーキ分子を抗体でふさぎ、免疫のT細胞ががんを攻撃する瞬間を見届けます。</li>
+<li><strong>発症から4時間半の脳梗塞</strong>：血栓でせき止められた脳の血管へ急ぎ、血栓溶解薬（tPA）で血流を取り戻します。</li>
+<li><strong>胃をかむアニサキス・食道のボタン電池・網膜のさけ目</strong>：強く引くと頭がちぎれて残るアニサキスや、2時間のカウントダウン内に剥がして口の外へ運ぶボタン電池など、それぞれの病気の性質に合わせた操作になっています。</li>
+</ul>
+<p>任務をクリアすると、<strong>「なぜそうなる？」「本当の治しかた」</strong>が図鑑に記録され、もとにした医学資料の出典も確認できます。</p>
+
+<h2>生きている体 — 食事・くしゃみ・白血球と重力</h2>
+<p>体内RESCUEの体の中は、止まった迷路ではありません。体の持ち主（宿主）はふつうに生きて動いています。</p>
+<ul>
+<li><strong>食事とぜん動</strong>：探索の途中で「いただきます」と食事が始まると、歯がかみ合い、食べものが食道をぜん動の波にのって流れてきます。</li>
+<li><strong>いらいらと体の防御反応</strong>：健康な壁を針で傷つけるなどして「いらいら」がたまると、鼻ではくしゃみで吹き飛ばされ、耳では巨大な綿棒が入り、食道では胃酸が逆流し、血管や臓器では熱が上がって白血球が追いかけてきます。</li>
+<li><strong>姿勢で変わる重力</strong>：患者さんが立っているか、あおむけか、横向きかによって、ゲームの中の重力の上下も切り替わります。</li>
+</ul>
+
+<h2>数式で描く3Dと、音声ファイルゼロの合成音</h2>
+<p>画面の3D映像は、外部の3Dエンジンを使わず、ブラウザ標準の <strong>WebGL2</strong> と自作シェーダーだけで動かしています。臓器の形やぜん動のうねり、さらには19本の骨が入った主人公の体まで、すべて<strong>数式（SDF：符号付き距離関数）</strong>から組み立てています。端末の重さに合わせて解像度や影の更新頻度を自動調整するので、スマホのブラウザでも軽快に動きます。</p>
+<p>音も、MP3などの音声ファイルは1つも使っていません。心音、呼吸、おなかの鳴る音、くしゃみ、せき、炭酸の泡、外からくぐもって聞こえる宿主の声まで、すべて <strong>Web Audio API</strong> でその場で合成しています。</p>
+
+<h2>質感・MRI画像と、画面酔いを防ぐ工夫</h2>
+<p>粘膜や胃石・耳あかの表面質感、全身のMRI断面図には生成AI（Nano Banana 3）を使い、医学の資料と見比べて臓器の位置や明るさのズレをひとつずつ直しました。本物の患者さんの写真ではないことや、ゲームとして遊びやすくするために変えた点（大きさ・明るさ・時間の短縮など）も、あそびかた画面に明記しています。</p>
+<p>また、せまい管の中を360度動く3Dゲームは画面酔いしやすいため、<strong>Xbox Accessibility Guidelines #117</strong> や <strong>CHI PLAY 2020</strong> などの研究資料をもとに、次の工夫を入れています。</p>
+<ul>
+<li>前へ進むだけで視線が自然に管の奥へ揃う操作（左親指だけでも迷わず進める）</li>
+<li>速く動くときに周囲を内視鏡のふちのように暗くする3段階の「酔い止め」設定</li>
+<li>迷子を防ぐ道しるべとして、本物の消化器内視鏡で使われる「ゼブラ柄のガイドワイヤー」と、血管内で光る「ICG蛍光色素」を採用</li>
+</ul>
+
+<h2>おわりに</h2>
+<p>病気の名前は聞いたことがあっても、体の中で何が起きていて、どうやって治しているのかを中から見る機会はめったにありません。まずは最初の「きこえない耳」や「胃石×コーラ」から、小さくなって体の中へ潜ってみてください。</p>
+<div class="box">※ このゲームは医学の資料をもとに制作していますが、病気の診断や治療のかわりにはなりません。体調が悪いときは、本物の病院を受診してください。</div>
+<p><a class="cta" href="https://hamcheese-jp.github.io/tainai-rescue/">🩺 体内RESCUEで遊ぶ</a>　<a href="/articles/otenki-aquarium-water.html">おてんきアクアリウムのしくみ ›</a></p>
+</article>
+<footer><a href="/">ハムチーズのゲームセンター</a>　｜　<a href="/articles/">読みもの</a>　｜　<a href="/about.html">運営者・お問い合わせ</a>　｜　<a href="/privacy.html">プライバシーポリシー</a><br>© ハムチーズのゲームセンター</footer>
+</main>
+</body>
+</html>
